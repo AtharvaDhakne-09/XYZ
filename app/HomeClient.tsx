@@ -1,9 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import type { Member, BlogPost, Event } from "@/lib/store/members";
+import Nav from "@/components/Nav";
+import Reveal from "@/components/motion/Reveal";
+import Magnet from "@/components/motion/Magnet";
+import Aurora from "@/components/motion/Aurora";
+import CountUp from "@/components/motion/CountUp";
+import SpotlightCard from "@/components/motion/SpotlightCard";
+import TiltedCard from "@/components/motion/TiltedCard";
+import ClickSpark from "@/components/motion/ClickSpark";
+import { SplitText, BlurText, ShinyText } from "@/components/motion/TextFX";
 
 interface HomeClientProps {
   members: Member[];
@@ -112,6 +122,7 @@ function PersonCard({ member, index }: { member: Member; index: number }) {
 
   return (
     <div className="person-card person-card-core">
+      <TiltedCard maxTilt={14} className="team-tilt">
       <div className={`team-avatar team-avatar-${color} team-avatar-small`}>
         <div className="team-avatar-inner">
           {member.photo ? (
@@ -142,6 +153,7 @@ function PersonCard({ member, index }: { member: Member; index: number }) {
           )}
         </div>
       </div>
+      </TiltedCard>
       <strong>{member.name}</strong>
       <small className={tone}>{member.role}</small>
     </div>
@@ -152,34 +164,26 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
   const [activeModal, setActiveModal] = useState<PillarInfo | null>(null);
   const boardMembers = members.filter((member) => member.group === "board");
   const heads = members.filter((member) => member.group === "heads");
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  function handleHeroMove(e: React.MouseEvent<HTMLElement>) {
+    const glow = glowRef.current;
+    if (!glow) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    glow.style.left = `${e.clientX - r.left}px`;
+    glow.style.top = `${e.clientY - r.top}px`;
+  }
 
   return (
-    <>
+    <ClickSpark>
       <main id="top">
         {/* ============================== SITE HEADER ============================== */}
-        <header className="site-header">
-          <div className="nav-shell">
-            <a className="brand" href="#top">
-              <div className="brand-stack">
-                <strong className="brand-name">ATOM</strong>
-                <span className="brand-club">ROBOTICS CLUB</span>
-                <span className="brand-motto">Learn. Build. Deploy. Impact.</span>
-              </div>
-            </a>
-            <nav aria-label="Primary navigation">
-              <a href="#top" className="nav-link active">Home</a>
-              <a href="#about">About</a>
-              <a href="#departments">Pillars</a>
-              <a href="#team">Team</a>
-              <a href="#events">Events</a>
-              <a href="#blog">Blog</a>
-            </nav>
-            <a className="button button-join" href="#join">Join Us &#8594;</a>
-          </div>
-        </header>
+        <Nav />
 
         {/* ============================== HERO SECTION ============================== */}
-        <section className="hero atom-hero" aria-labelledby="hero-title">
+        <section className="hero atom-hero" aria-labelledby="hero-title" onMouseMove={handleHeroMove}>
+          <Aurora variant="light" />
+          <div ref={glowRef} className="hero-cursor-glow" aria-hidden="true" style={{ left: "70%", top: "40%" }} />
           {/* Decorative orange squares */}
           <div className="deco-squares">
             <span className="deco-sq sq-1"></span>
@@ -198,28 +202,55 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 <i></i> ROBOTICS &middot; ARTIFICIAL INTELLIGENCE &middot; CLOUD
               </p>
               <h1 id="hero-title">
-                <span>BUILDING</span>
+                <SplitText text="BUILDING" delay={0.15} />
                 <br />
-                <span className="headline-blue italic">A SMARTER</span>
+                <span className="headline-blue italic">
+                  <SplitText text="A SMARTER" className="gradient-text" delay={0.45} />
+                </span>
                 <br />
-                <span>TOMORROW</span>
+                <SplitText text="TOMORROW" delay={0.75} />
               </h1>
-              <p className="hero-copy">
+              <motion.p
+                className="hero-copy"
+                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ delay: 0.9, type: "spring", stiffness: 90, damping: 18 }}
+              >
                 A community of innovators, builders and dreamers designing real-world solutions through robotics, AI and automation.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#join">Join the Club &#8594;</a>
-                <a className="button button-outline" href="#departments">Explore More</a>
-              </div>
+              </motion.p>
+              <motion.div
+                className="hero-actions"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.05, type: "spring", stiffness: 110, damping: 18 }}
+              >
+                <Magnet>
+                  <a className="button button-primary" href="#join">Join the Club &#8594;</a>
+                </Magnet>
+                <Magnet>
+                  <a className="button button-outline" href="#departments">Explore More</a>
+                </Magnet>
+              </motion.div>
               <div className="stats">
-                <div className="stat stat-blue"><strong>200+</strong><span>Members</span></div>
-                <div className="stat stat-red"><strong>15+</strong><span>Projects</span></div>
-                <div className="stat stat-yellow"><strong>10+</strong><span>Events</span></div>
+                <div className="stat stat-blue"><strong><CountUp to={200} suffix="+" /></strong><span>Members</span></div>
+                <div className="stat stat-red"><strong><CountUp to={15} suffix="+" /></strong><span>Projects</span></div>
+                <div className="stat stat-yellow"><strong><CountUp to={10} suffix="+" /></strong><span>Events</span></div>
                 <div className="stat stat-green"><strong>&infin;</strong><span>Possibilities</span></div>
               </div>
             </div>
 
             <div className="atom-hero-right">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 24 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 0.5, type: "spring", stiffness: 80, damping: 16 }}
+                style={{ width: "100%" }}
+              >
+              <motion.div
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              >
+              <TiltedCard maxTilt={5}>
               <div className="hero-robot-wrap">
                 <Image
                   alt="ATOM Robotics Club Robot"
@@ -232,6 +263,20 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                   style={{ width: "100%", height: "auto", objectFit: "cover" }}
                 />
               </div>
+              </TiltedCard>
+              </motion.div>
+              </motion.div>
+              <motion.a
+                href="#about"
+                className="scroll-cue"
+                aria-label="Scroll to About section"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.8 }}
+              >
+                <span>Scroll</span>
+                <span className="scroll-cue-line" />
+              </motion.a>
             </div>
           </div>
 
@@ -262,14 +307,17 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
         {/* ============================== ABOUT SECTION ============================== */}
         <section className="content-section about" id="about">
           <div className="about-grid">
+            <Reveal>
             <div>
               <p className="section-label section-label-red">{"// ABOUT THE CHAPTER"}</p>
-              <h2>a home for builders on campus.</h2>
+              <h2><BlurText>a home for builders on campus.</BlurText></h2>
               <div className="section-wave wave-red"></div>
               <p className="body-copy">
                 ATOM Robotics Club is a student-led robotics and technology community at VIT Chennai. We design, prototype, and build autonomous systems, robotic manipulators, IoT hardware, and intelligent software to solve real-world problems.
               </p>
             </div>
+            </Reveal>
+            <Reveal delay={0.15}>
             <div className="principles">
               <div>
                 <svg width="24" height="24" viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg" className="material-symbols" style={{ width: "30px", height: "30px", color: "var(--orange)" }}><path d="M475-140q5 0 11.5-2.5T497-149l337-338q13-13 19.5-29.67Q860-533.33 860-550q0-17-6.5-34T834-614L654-794q-13-13-30-19.5t-34-6.5q-16.67 0-33.33 6.5Q540-807 527-794l-18 18 81 82q13 14 23 32.5t10 40.5q0 38-29.5 67T526-525q-25 0-41.5-7.5t-30.19-21.34L381-627 200-446q-5 5-7 10.53-2 5.52-2 11.84 0 12.63 8.5 21.13 8.5 8.5 21.17 8.5 6.33 0 11.83-3t9.5-7l138-138 42 42-137 137q-5 5-7 11t-2 12q0 12 9 21t21 9q6 0 11.5-2.5t9.5-6.5l138-138 42 42-137 137q-4 4-6.5 10.33-2.5 6.34-2.5 12.67 0 12 9 21t21 9q6 0 11-2t10-7l138-138 42 42-138 138q-5 5-7 11t-2 11q0 14 8 22t22 8Zm.06 60Q442-80 416-104.5t-31-60.62Q351-170 328-193t-28-57q-34-5-56.5-28.5T216-335q-37-5-61-30t-24-60q0-17 6.72-34.05Q144.45-476.1 157-489l224-224 110 110q8 8 17.33 12.5 9.34 4.5 18.67 4.5 13 0 24.5-11.5t11.5-24.65q0-5.85-3.5-13.35T548-651L405-794q-13-13-30-19.5t-34-6.5q-16.67 0-33.33 6.5-16.67 6.5-29.61 19.36L126-642q-14 14-19.5 29.5t-6.5 35q-1 19.5 7.5 38T128-506l-43 43q-20-22-32.5-53T40-579q0-30 11.5-57.5T84-685l151-151q22-22 49.79-32.5 27.8-10.5 57-10.5 29.21 0 56.71 10.5T448-836l18 18 18-18q22-22 49.79-32.5 27.8-10.5 57-10.5 29.21 0 56.71 10.5T697-836l179 179q22 22 33 50.03 11 28.04 11 57 0 28.97-11 56.47T876-444L539-107q-13 13-29.53 20t-34.41 7ZM377-626Z" fill="currentColor" /></svg>
@@ -293,6 +341,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 </div>
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -346,6 +395,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
             {/* The Three ARC Cards */}
             <div className="arc-pillars-stack">
               {/* CARD 01: AIOT (Letter A) */}
+              <Reveal>
               <article className="arc-card" onClick={() => setActiveModal(PILLARS_DATA[0])} role="button" tabIndex={0}>
                 <div className="arc-card-left">
                   <div className="arc-card-num">
@@ -457,7 +507,9 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 </div>
               </article>
 
+              </Reveal>
               {/* CARD 02: ROBOTICS (Letter R) */}
+              <Reveal delay={0.1}>
               <article className="arc-card" onClick={() => setActiveModal(PILLARS_DATA[1])} role="button" tabIndex={0}>
                 <div className="arc-card-left">
                   <div className="arc-card-num">
@@ -559,7 +611,9 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 </div>
               </article>
 
+              </Reveal>
               {/* CARD 03: CLOUD (Letter C) */}
+              <Reveal delay={0.2}>
               <article className="arc-card" onClick={() => setActiveModal(PILLARS_DATA[2])} role="button" tabIndex={0}>
                 <div className="arc-card-left">
                   <div className="arc-card-num">
@@ -656,12 +710,13 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                   </div>
                 </div>
               </article>
+              </Reveal>
             </div>
 
             {/* Tagline Row: "Different Domains. One Vision." + "IDEAS / ROBOTS / PEOPLE / IMPACT" */}
             <div className="arc-tagline-row" aria-label="ARC Vision" style={{ marginTop: "32px", padding: "0 10px" }}>
               <div className="arc-cursive-tagline">
-                <span className="arc-cursive-text">Different Domains. One Vision.</span>
+                <span className="arc-cursive-text"><ShinyText>Different Domains. One Vision.</ShinyText></span>
                 <svg className="arc-cursive-swoosh" viewBox="0 0 180 18" fill="none">
                   <path d="M 5 6 C 50 14, 130 16, 175 4" stroke="#FF4500" strokeWidth="3.5" strokeLinecap="round" />
                 </svg>
@@ -682,9 +737,12 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
 
         {/* ============================== TEAM SECTION ============================== */}
         <section className="content-section team" id="team">
+          <Reveal>
           <p className="section-label section-label-yellow">{"// THE PEOPLE"}</p>
-          <h2>the crew behind it all.</h2>
+          <h2><BlurText>the crew behind it all.</BlurText></h2>
           <p className="body-copy intro-copy">From the project heads to domain mentors, the innovators who keep the robots moving.</p>
+          </Reveal>
+          <Reveal delay={0.12}>
           <div className="team-group team-group-top">
             <div className="team-top-grid">
               <div className="team-column team-column-advisors">
@@ -706,6 +764,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
 
         {/* ============================== UPCOMING EVENTS ============================== */}
@@ -713,31 +772,33 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           <div className="events-heading">
             <div>
               <p className="section-label section-label-yellow">{"// WHAT'S ON"}</p>
-              <h2>upcoming events.</h2>
+              <h2><BlurText>upcoming events.</BlurText></h2>
             </div>
             <a href="#join">Get Notified <span>→</span></a>
           </div>
-          <div className="event-list">
-            {events.map((event) => (
-              <Link
-                href={`/events/${event.slug}`}
-                key={event.slug}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="event-row-link"
-              >
-                <div className="event-row event-row-clickable">
-                  <div className="event-date">
-                    <small>{event.month}</small><strong>{event.day}</strong>
+          <div className="event-cards-grid">
+            {events.map((event, i) => (
+              <Reveal key={event.slug} delay={(i % 3) * 0.08}>
+                <SpotlightCard className="event-card">
+                  <div className="event-card-top">
+                    <div className="event-card-date">
+                      <small>{event.month}</small>
+                      <strong>{event.day}</strong>
+                    </div>
+                    <span className="event-card-cat">{event.category}</span>
                   </div>
-                  <div className="event-main">
-                    <h3>{event.title}</h3>
-                    <p>{event.location}</p>
+                  <h3>{event.title}</h3>
+                  <p>{event.description}</p>
+                  <div className="event-card-meta">
+                    <span>{event.location}</span>
+                    <span>{event.time}</span>
                   </div>
-                  <div className="event-time">{event.time}</div>
-                  <div className="event-arrow">→</div>
-                </div>
-              </Link>
+                  <Link href={`/events/${event.slug}`} className="event-card-cta">
+                    Event details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                  </Link>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -751,26 +812,37 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
               Our flagship club showcases have brought together 500+ builders, custom PCB fabricators, mechanical fabrications, and autonomous rover teams solving challenging engineering problems.
             </p>
             <div className="look-stats">
-              <span><strong>500+</strong><small>Students Trained</small></span>
-              <span><strong>20+</strong><small>Working Prototypes</small></span>
-              <span><strong>8</strong><small>Competition Wins</small></span>
+              <span><strong><CountUp to={500} suffix="+" /></strong><small>Students Trained</small></span>
+              <span><strong><CountUp to={20} suffix="+" /></strong><small>Working Prototypes</small></span>
+              <span><strong><CountUp to={8} /></strong><small>Competition Wins</small></span>
             </div>
           </div>
+          <Reveal delay={0.15}>
+          <TiltedCard maxTilt={4}>
           <div className="photo-placeholder">
             <span className="photo-emoji" aria-hidden="true">🤖</span>
             <p className="photo-caption">ATOM Robotics Expo &amp; Showcase</p>
           </div>
+          </TiltedCard>
+          </Reveal>
         </section>
 
         {/* ============================== JOIN SECTION ============================== */}
         <section className="join-section" id="join">
+          <Aurora variant="light" />
           <div className="join-dots"><i></i><i></i><i></i><i></i></div>
-          <h2>ready to build with us?</h2>
+          <Reveal>
+          <h2><BlurText>ready to build with us?</BlurText></h2>
           <p>Membership is open to every passionate builder.<br />Join, show up, and start designing real machines.</p>
           <div className="join-actions">
-            <a className="button button-primary" href="#join">Become a Member</a>
-            <a className="button button-outline" href="#events">Explore Upcoming Events</a>
+            <Magnet>
+              <a className="button button-primary" href="#join">Become a Member</a>
+            </Magnet>
+            <Magnet>
+              <a className="button button-outline" href="#events">Explore Upcoming Events</a>
+            </Magnet>
           </div>
+          </Reveal>
         </section>
 
         {/* ============================== BLOG SECTION ============================== */}
@@ -778,26 +850,28 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           <div className="events-heading">
             <div>
               <p className="section-label section-label-red">{"// FROM THE BLOG"}</p>
-              <h2>latest from the blog.</h2>
+              <h2><BlurText>latest from the blog.</BlurText></h2>
             </div>
             <a href="#blog">All Posts <span>&#8594;</span></a>
           </div>
           <div className="blog-grid">
-            {blogs.map((post) => (
-              <article className="blog-card" key={post.id}>
-                <div className="blog-card-meta">
-                  <span className="blog-card-tag">{post.tag}</span>
-                  <span className="blog-card-date">{post.date}</span>
-                </div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <span className="blog-card-more">
-                  Read More &nbsp;
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </article>
+            {blogs.map((post, i) => (
+              <Reveal key={post.id} delay={(i % 3) * 0.08}>
+                <SpotlightCard className="blog-card">
+                  <div className="blog-card-meta">
+                    <span className="blog-card-tag">{post.tag}</span>
+                    <span className="blog-card-date">{post.date}</span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <span className="blog-card-more">
+                    Read More &nbsp;
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -829,14 +903,39 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
 
             <div className="arc-footer-right">
               <span className="arc-footer-limits">Build Beyond Limits.</span>
+              <nav className="arc-footer-routes" aria-label="Footer navigation">
+                <a href="#about">About</a>
+                <a href="#departments">Pillars</a>
+                <a href="#team">Team</a>
+                <a href="#events">Events</a>
+                <a href="#blog">Blog</a>
+                <a href="https://instagram.com/atomrobotics_vitc" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </nav>
             </div>
           </div>
         </footer>
 
         {/* ============================== MODAL ============================== */}
+        <AnimatePresence>
         {activeModal && (
-          <div className="arc-modal-overlay" onClick={() => setActiveModal(null)}>
-            <div className="arc-modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+          <motion.div
+            className="arc-modal-overlay"
+            onClick={() => setActiveModal(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              className="arc-modal-content"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ type: "spring", stiffness: 220, damping: 24 }}
+            >
               <button
                 type="button"
                 className="arc-modal-close"
@@ -894,10 +993,11 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                   Close View &nbsp; →
                 </button>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </main>
-    </>
+    </ClickSpark>
   );
 }

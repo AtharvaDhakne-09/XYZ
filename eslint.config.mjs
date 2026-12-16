@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off theme/migration scripts (not app code):
+    "add_hero_css.js",
+    "apply_theme.js",
+    "better_clone.js",
+    "fix_attrs.js",
+    "replace_departments.js",
+    "replace_hero.js",
+    "update_css.js",
   ]),
 ]);
 

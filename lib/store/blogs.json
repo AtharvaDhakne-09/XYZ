@@ -1,0 +1,26 @@
+[
+  {
+    "id": "autonomous-rover",
+    "tag": "ROBOTICS",
+    "date": "SEP 12, 2026",
+    "title": "Building an Autonomous Rover with ROS 2",
+    "excerpt": "A deep dive into how our team designed, wired and programmed a LiDAR-guided rover that maps and navigates campus corridors completely on its own.",
+    "body": "A deep dive into how our team designed, wired and programmed a LiDAR-guided rover that maps and navigates campus corridors completely on its own."
+  },
+  {
+    "id": "edge-ai-esp32",
+    "tag": "AIOT",
+    "date": "SEP 05, 2026",
+    "title": "Edge AI: Running Vision Models on ESP32",
+    "excerpt": "Cloud latency kills real-time systems. Here is how we compressed a vision model and deployed it directly on battery-powered edge nodes.",
+    "body": "Cloud latency kills real-time systems. Here is how we compressed a vision model and deployed it directly on battery-powered edge nodes."
+  },
+  {
+    "id": "fleet-telemetry-websockets",
+    "tag": "CLOUD",
+    "date": "AUG 28, 2026",
+    "title": "Fleet Telemetry at Scale with WebSockets",
+    "excerpt": "Dozens of robots streaming sensor data at once needs more than a REST endpoint. We break down our real-time telemetry pipeline architecture.",
+    "body": "Dozens of robots streaming sensor data at once needs more than a REST endpoint. We break down our real-time telemetry pipeline architecture."
+  }
+]

@@ -1,0 +1,45 @@
+
+> gdgvitc-website@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://100.69.196.43:3000
+- Environments: .env.local
+✓ Ready in 885ms
+✓ Running next.config.ts took 55ms
+
+ GET / 200 in 1143ms (next.js: 284ms, application-code: 859ms)
+ GET /admin 200 in 450ms (next.js: 388ms, application-code: 62ms)
+ GET /api/admin/members 401 in 522ms (next.js: 491ms, application-code: 31ms)
+ POST /api/admin/auth 401 in 318ms (next.js: 304ms, application-code: 14ms)
+ POST /api/admin/auth 200 in 14ms (next.js: 6ms, application-code: 9ms)
+ GET /api/admin/members 401 in 14ms (next.js: 5ms, application-code: 9ms)
+ POST /api/admin/auth 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /api/admin/members 401 in 10ms (next.js: 4ms, application-code: 6ms)
+ POST /api/admin/auth 200 in 42ms (next.js: 33ms, application-code: 9ms)
+ GET /api/admin/members 200 in 22ms (next.js: 8ms, application-code: 14ms)
+ GET /api/admin/auth 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ POST /api/admin/auth 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ POST /api/admin/members 201 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET / 200 in 688ms (next.js: 7ms, application-code: 681ms)
+ PUT /api/admin/members/17910472095437qqil4cpa 200 in 1205ms (next.js: 1185ms, application-code: 20ms)
+ GET / 200 in 712ms (next.js: 7ms, application-code: 705ms)
+ DELETE /api/admin/members/17910472095437qqil4cpa 200 in 24ms (next.js: 11ms, application-code: 13ms)
+ GET / 200 in 742ms (next.js: 6ms, application-code: 736ms)
+ POST /api/admin/auth 200 in 15ms (next.js: 7ms, application-code: 7ms)
+ POST /api/admin/blogs 201 in 345ms (next.js: 335ms, application-code: 10ms)
+ GET / 200 in 679ms (next.js: 6ms, application-code: 672ms)
+ DELETE /api/admin/blogs/1791047225983uli7yp3jd 200 in 1135ms (next.js: 1122ms, application-code: 13ms)
+ POST /api/admin/events 201 in 349ms (next.js: 341ms, application-code: 9ms)
+ GET / 200 in 683ms (next.js: 7ms, application-code: 676ms)
+ GET /events/smoke-test-event 200 in 717ms (next.js: 662ms, application-code: 55ms)
+ DELETE /api/admin/events/smoke-test-event 200 in 1164ms (next.js: 1151ms, application-code: 13ms)
+ GET /events/smoke-test-event 404 in 72ms (next.js: 14ms, application-code: 58ms)
+ GET / 200 in 720ms (next.js: 7ms, application-code: 713ms)
+ GET / 200 in 719ms (next.js: 7ms, application-code: 712ms)
+ POST /api/admin/auth 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ DELETE /api/admin/auth 200 in 9ms (next.js: 3ms, application-code: 6ms)
+ GET /api/admin/members 401 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /robots.txt 200 in 295ms (next.js: 287ms, application-code: 9ms)
+[?25h

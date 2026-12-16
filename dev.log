@@ -1,0 +1,87 @@
+
+> gdgvitc-website@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://100.69.196.43:3000
+- Environments: .env.local
+✓ Ready in 697ms
+✓ Running next.config.ts took 57ms
+
+ GET / 200 in 1250ms (next.js: 533ms, application-code: 717ms)
+[browser] Image with src "/assets/robot-hero.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET /admin 200 in 211ms (next.js: 65ms, application-code: 146ms)
+ GET /api/admin/auth 200 in 233ms (next.js: 170ms, application-code: 63ms)
+ GET /api/admin/auth 200 in 25ms (next.js: 8ms, application-code: 16ms)
+ POST /api/admin/auth 401 in 34ms (next.js: 9ms, application-code: 24ms)
+ POST /api/admin/auth 401 in 28ms (next.js: 9ms, application-code: 20ms)
+ POST /api/admin/auth 401 in 26ms (next.js: 8ms, application-code: 19ms)
+ POST /api/admin/auth 401 in 23ms (next.js: 8ms, application-code: 14ms)
+ POST /api/admin/auth 200 in 33ms (next.js: 12ms, application-code: 21ms)
+ GET /api/admin/members 200 in 142ms (next.js: 101ms, application-code: 40ms)
+ GET /api/admin/events 200 in 307ms (next.js: 281ms, application-code: 26ms)
+ GET /api/admin/blogs 200 in 409ms (next.js: 394ms, application-code: 15ms)
+ GET / 200 in 334ms (next.js: 10ms, application-code: 324ms)
+[browser] Image with src "/assets/robot-hero.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 363ms
+ GET / 200 in 76ms (next.js: 16ms, application-code: 60ms)
+✓ Compiled in 85ms
+ GET / 200 in 71ms (next.js: 17ms, application-code: 54ms)
+✓ Compiled in 83ms
+ GET / 200 in 61ms (next.js: 11ms, application-code: 50ms)
+✓ Compiled in 179ms
+✓ Compiled in 94ms
+ GET / 200 in 714ms (next.js: 9ms, application-code: 705ms)
+ GET / 200 in 408ms (next.js: 13ms, application-code: 395ms)
+[browser] Image with src "/assets/robot-hero.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET / 200 in 359ms (next.js: 11ms, application-code: 348ms)
+[browser] Image with src "/assets/robot-hero.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+ GET / 200 in 947ms (next.js: 28ms, application-code: 919ms)
+[browser] Image with src "/assets/robot-hero.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 136ms
+ GET / 200 in 454ms (next.js: 98ms, application-code: 356ms)
+ GET / 200 in 460ms (next.js: 46ms, application-code: 414ms)
+[browser] Image with src "/assets/robot-hero.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+ GET /admin 200 in 1079ms (next.js: 256ms, application-code: 824ms)
+ GET /api/admin/auth 200 in 151ms (next.js: 41ms, application-code: 110ms)
+ GET /api/admin/auth 200 in 100ms (next.js: 38ms, application-code: 62ms)
+ POST /api/admin/auth 200 in 24ms (next.js: 7ms, application-code: 17ms)
+ GET /api/admin/members 200 in 31ms (next.js: 9ms, application-code: 22ms)
+ GET /api/admin/blogs 200 in 51ms (next.js: 38ms, application-code: 13ms)
+ GET /api/admin/events 200 in 69ms (next.js: 56ms, application-code: 13ms)
+✓ Compiled in 150ms
+ GET /admin 200 in 177ms (next.js: 117ms, application-code: 60ms)
+ GET / 200 in 231ms (next.js: 60ms, application-code: 171ms)
+Image with src "/assets/robot-hero.png" is using quality "95" which is not configured in images.qualities [75]. Please update your config to [75, 95].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+ GET / 200 in 436ms (next.js: 13ms, application-code: 423ms)
+[browser] Image with src "/assets/robot-hero.png" is using quality "95" which is not configured in images.qualities [75]. Please update your config to [75, 95].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+ GET /admin 200 in 297ms (next.js: 40ms, application-code: 257ms)
+ GET /api/admin/auth 200 in 44ms (next.js: 14ms, application-code: 30ms)
+ GET /api/admin/auth 200 in 37ms (next.js: 13ms, application-code: 24ms)
+ GET /api/admin/members 200 in 57ms (next.js: 27ms, application-code: 30ms)
+ GET /api/admin/blogs 200 in 106ms (next.js: 69ms, application-code: 38ms)
+ GET /api/admin/events 200 in 162ms (next.js: 123ms, application-code: 39ms)
+ GET / 200 in 302ms (next.js: 22ms, application-code: 279ms)
+[browser] Image with src "/assets/robot-hero.png" is using quality "95" which is not configured in images.qualities [75]. Please update your config to [75, 95].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin 200 in 96ms (next.js: 11ms, application-code: 85ms)
+ GET /api/admin/auth 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /api/admin/auth 200 in 18ms (next.js: 7ms, application-code: 11ms)
+ GET /api/admin/members 200 in 32ms (next.js: 9ms, application-code: 23ms)
+ GET /api/admin/blogs 200 in 56ms (next.js: 40ms, application-code: 16ms)
+ GET /api/admin/events 200 in 78ms (next.js: 62ms, application-code: 16ms)
+ GET / 200 in 369ms (next.js: 9ms, application-code: 360ms)
+[browser] Image with src "/assets/robot-hero.png" is using quality "95" which is not configured in images.qualities [75]. Please update your config to [75, 95].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+[browser] Image with src "/assets/robot-hero.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[browser] Image with src "/assets/robot-hero.png" is using quality "95" which is not configured in images.qualities [75]. Please update your config to [75, 95].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities (<anonymous>)

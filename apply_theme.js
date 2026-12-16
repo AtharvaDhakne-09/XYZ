@@ -189,7 +189,7 @@ const css = [
   ".join-section h2,.join-section p,.join-actions,.join-dots { z-index:1; position:relative; }",
   ".join-section h2 { color:#111; }",
   ".join-section p { color:#666; font-size:18px; line-height:1.6; }",
-  ".join-actions { gap:14px; margin-top:28px; display:flex; }",
+  ".join-actions { gap:14px; margin-top:28px; display:flex; justify-content:center; align-items:center; }",
   ".join-actions .button { min-height:60px; padding:16px 32px; border-radius:8px; }",
   ".join-actions .button-primary { transform:none; }",
   "footer { background:#111; border-top:2px solid #222; padding:64px max(32px,50% - 558px) 0; color:#ccc; }",

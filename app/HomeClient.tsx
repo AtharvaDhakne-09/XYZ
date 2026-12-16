@@ -888,24 +888,6 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           </Reveal>
         </section>
 
-        {/* ============================== JOIN SECTION ============================== */}
-        <section className="join-section" id="join">
-          <Aurora variant="light" />
-          <div className="join-dots"><i></i><i></i><i></i><i></i></div>
-          <Reveal>
-          <h2><BlurText>ready to build with us?</BlurText></h2>
-          <p>Membership is open to every passionate builder.<br />Join, show up, and start designing real machines.</p>
-          <div className="join-actions">
-            <Magnet>
-              <a className="button button-primary" href="/join">Become a Member</a>
-            </Magnet>
-            <Magnet>
-              <a className="button button-outline" href="#events">Explore Upcoming Events</a>
-            </Magnet>
-          </div>
-          </Reveal>
-        </section>
-
         {/* ============================== BLOG SECTION ============================== */}
         <section className="content-section blog" id="blog">
           <div className="events-heading">
@@ -935,6 +917,24 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
               </Reveal>
             ))}
           </div>
+        </section>
+
+        {/* ============================== JOIN SECTION ============================== */}
+        <section className="join-section" id="join">
+          <Aurora variant="light" />
+          <div className="join-dots"><i></i><i></i><i></i><i></i></div>
+          <Reveal>
+          <h2><BlurText>ready to build with us?</BlurText></h2>
+          <p>Membership is open to every passionate builder.<br />Join, show up, and start designing real machines.</p>
+          <div className="join-actions">
+            <Magnet>
+              <a className="button button-primary" href="/join">Become a Member</a>
+            </Magnet>
+            <Magnet>
+              <a className="button button-outline" href="#events">Explore Upcoming Events</a>
+            </Magnet>
+          </div>
+          </Reveal>
         </section>
 
         {/* ============================== SITE FOOTER ============================== */}

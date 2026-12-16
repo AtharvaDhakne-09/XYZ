@@ -2,8 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import MembershipAdmin from "./MembershipAdmin";
+import IntegrationsAdmin from "./IntegrationsAdmin";
 
-type Tab = "members" | "blogs" | "events";
+type Tab = "members" | "blogs" | "events" | "membership" | "integrations";
 type AuthState = "loading" | "out" | "in";
 
 interface Member {
@@ -145,7 +148,11 @@ function initialsOf(name: string): string {
 export default function AdminPanel() {
   const [auth, setAuth] = useState<AuthState>("loading");
   const [username, setUsername] = useState("");
-  const [tab, setTab] = useState<Tab>("members");
+  const searchParams = useSearchParams();
+const [tab, setTab] = useState<Tab>(() => {
+  const t = searchParams.get("tab");
+  return t === "membership" || t === "integrations" || t === "blogs" || t === "events" ? t : "members";
+});
 
   const [members, setMembers] = useState<Member[]>([]);
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
@@ -505,6 +512,8 @@ export default function AdminPanel() {
     { id: "members", label: `Members (${members.length})` },
     { id: "blogs", label: `Blogs (${blogs.length})` },
     { id: "events", label: `Events (${events.length})` },
+    { id: "membership", label: "Membership" },
+    { id: "integrations", label: "Integrations" },
   ];
 
   return (
@@ -953,6 +962,9 @@ export default function AdminPanel() {
             )}
           </>
         )}
+
+        {tab === "membership" && <MembershipAdmin />}
+        {tab === "integrations" && <IntegrationsAdmin />}
       </main>
     </div>
   );

@@ -3,7 +3,11 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-/** React Bits "SplitText" — per-character masked reveal. */
+/**
+ * React Bits "SplitText" — per-character masked reveal.
+ * Words are wrapped in nowrap containers so the browser can never break
+ * a word mid-way (prevents "TOMORRO" / "W" isolated-letter wraps).
+ */
 export function SplitText({
   text,
   className,
@@ -17,18 +21,35 @@ export function SplitText({
 }) {
   const reduce = useReducedMotion();
   if (reduce) return <span className={className}>{text}</span>;
+  const words = text.split(" ");
+  let charIndex = 0;
   return (
     <span className={className} aria-label={text}>
-      {text.split("").map((ch, i) => (
-        <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }} aria-hidden="true">
-          <motion.span
-            style={{ display: "inline-block", willChange: "transform" }}
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ type: "spring", stiffness: 160, damping: 22, delay: delay + i * stagger }}
-          >
-            {ch === " " ? "\u00A0" : ch}
-          </motion.span>
+      {words.map((word, wi) => (
+        <span
+          key={wi}
+          aria-hidden="true"
+          style={{
+            display: "inline-block",
+            whiteSpace: "nowrap",
+            marginRight: wi < words.length - 1 ? "0.28em" : undefined,
+          }}
+        >
+          {word.split("").map((ch) => {
+            const i = charIndex++;
+            return (
+              <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
+                <motion.span
+                  style={{ display: "inline-block", willChange: "transform" }}
+                  initial={{ y: "115%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ type: "spring", stiffness: 160, damping: 22, delay: delay + i * stagger }}
+                >
+                  {ch}
+                </motion.span>
+              </span>
+            );
+          })}
         </span>
       ))}
     </span>

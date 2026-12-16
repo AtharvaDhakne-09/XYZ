@@ -1,0 +1,44 @@
+{
+  "draft": {
+    "title": "ATOM Robotics Club — Membership Application",
+    "description": "Membership is open to every passionate builder. Tell us a little about yourself and where you'd like to contribute.",
+    "confirmationMessage": "Thank you for applying! Our team will review your application and reach out to you soon.",
+    "open": true,
+    "submitText": "Submit Application",
+    "questions": [
+      { "id": "full-name", "label": "Full name", "type": "short", "description": "", "placeholder": "e.g. Alex Rivera", "required": true, "enabled": true, "options": [] },
+      { "id": "email", "label": "Email address", "type": "email", "description": "", "placeholder": "you@vitstudent.ac.in", "required": true, "enabled": true, "options": [] },
+      { "id": "phone", "label": "Phone number", "type": "phone", "description": "", "placeholder": "+91 ...", "required": true, "enabled": true, "options": [] },
+      { "id": "institution", "label": "College / institution", "type": "short", "description": "", "placeholder": "e.g. VIT Chennai", "required": true, "enabled": true, "options": [] },
+      { "id": "year", "label": "Academic year", "type": "dropdown", "description": "", "placeholder": "", "required": true, "enabled": true, "options": ["1st Year", "2nd Year", "3rd Year", "4th Year", "Postgraduate"] },
+      { "id": "branch", "label": "Branch / department", "type": "short", "description": "", "placeholder": "e.g. Computer Science", "required": true, "enabled": true, "options": [] },
+      { "id": "interests", "label": "Areas of interest", "type": "checkboxes", "description": "Pick all that apply.", "placeholder": "", "required": true, "enabled": true, "options": ["AIoT", "Robotics & Automation", "Cloud & Infrastructure", "Design & Media", "Management & Sponsorship"] },
+      { "id": "experience", "label": "Relevant experience", "type": "long", "description": "Projects, workshops, hackathons — anything hands-on.", "placeholder": "Tell us what you've built...", "required": false, "enabled": true, "options": [] },
+      { "id": "why-join", "label": "Why do you want to join ATOM?", "type": "long", "description": "", "placeholder": "What draws you to robotics / AI / cloud?", "required": true, "enabled": true, "options": [] }
+    ]
+  },
+  "published": {
+    "title": "ATOM Robotics Club — Membership Application",
+    "description": "Membership is open to every passionate builder. Tell us a little about yourself and where you'd like to contribute.",
+    "confirmationMessage": "Thank you for applying! Our team will review your application and reach out to you soon.",
+    "open": true,
+    "submitText": "Submit Application",
+    "questions": [
+      { "id": "full-name", "label": "Full name", "type": "short", "description": "", "placeholder": "e.g. Alex Rivera", "required": true, "enabled": true, "options": [] },
+      { "id": "email", "label": "Email address", "type": "email", "description": "", "placeholder": "you@vitstudent.ac.in", "required": true, "enabled": true, "options": [] },
+      { "id": "phone", "label": "Phone number", "type": "phone", "description": "", "placeholder": "+91 ...", "required": true, "enabled": true, "options": [] },
+      { "id": "institution", "label": "College / institution", "type": "short", "description": "", "placeholder": "e.g. VIT Chennai", "required": true, "enabled": true, "options": [] },
+      { "id": "year", "label": "Academic year", "type": "dropdown", "description": "", "placeholder": "", "required": true, "enabled": true, "options": ["1st Year", "2nd Year", "3rd Year", "4th Year", "Postgraduate"] },
+      { "id": "branch", "label": "Branch / department", "type": "short", "description": "", "placeholder": "e.g. Computer Science", "required": true, "enabled": true, "options": [] },
+      { "id": "interests", "label": "Areas of interest", "type": "checkboxes", "description": "Pick all that apply.", "placeholder": "", "required": true, "enabled": true, "options": ["AIoT", "Robotics & Automation", "Cloud & Infrastructure", "Design & Media", "Management & Sponsorship"] },
+      { "id": "experience", "label": "Relevant experience", "type": "long", "description": "Projects, workshops, hackathons — anything hands-on.", "placeholder": "Tell us what you've built...", "required": false, "enabled": true, "options": [] },
+      { "id": "why-join", "label": "Why do you want to join ATOM?", "type": "long", "description": "", "placeholder": "What draws you to robotics / AI / cloud?", "required": true, "enabled": true, "options": [] }
+    ]
+  },
+  "integration": {
+    "googleFormId": "",
+    "googleFormUrl": "",
+    "lastSyncAt": null,
+    "lastSyncStatus": ""
+  }
+}

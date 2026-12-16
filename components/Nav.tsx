@@ -8,6 +8,7 @@ const LINKS = [
   { label: "Home", href: "#top", id: "top" },
   { label: "About", href: "#about", id: "about" },
   { label: "Pillars", href: "#departments", id: "departments" },
+  { label: "Projects", href: "#projects", id: "projects" },
   { label: "Team", href: "#team", id: "team" },
   { label: "Events", href: "#events", id: "events" },
   { label: "Blog", href: "#blog", id: "blog" },
@@ -87,7 +88,7 @@ export default function Nav() {
         </nav>
 
         <Magnet strength={0.25} className="nav-cta-wrap">
-          <a className="button button-join" href="#join">
+          <a className="button button-join" href="/join">
             Join Us <span aria-hidden="true">→</span>
           </a>
         </Magnet>
@@ -135,7 +136,7 @@ export default function Nav() {
                 </motion.a>
               ))}
               <motion.a
-                href="#join"
+                href="/join"
                 onClick={() => setOpen(false)}
                 className="button button-primary mobile-join"
                 initial={{ opacity: 0, y: 10 }}

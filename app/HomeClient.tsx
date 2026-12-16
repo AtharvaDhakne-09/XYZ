@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
 import type { Member, BlogPost, Event } from "@/lib/store/members";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/motion/Reveal";
@@ -165,6 +165,14 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
   const boardMembers = members.filter((member) => member.group === "board");
   const heads = members.filter((member) => member.group === "heads");
   const glowRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const robotY = useTransform(heroScroll, [0, 1], [0, reduceMotion ? 0 : 56]);
+  const robotOpacity = useTransform(heroScroll, [0, 1], [1, 0.65]);
 
   function handleHeroMove(e: React.MouseEvent<HTMLElement>) {
     const glow = glowRef.current;
@@ -181,7 +189,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
         <Nav />
 
         {/* ============================== HERO SECTION ============================== */}
-        <section className="hero atom-hero" aria-labelledby="hero-title" onMouseMove={handleHeroMove}>
+        <section ref={heroRef} className="hero atom-hero" aria-labelledby="hero-title" onMouseMove={handleHeroMove}>
           <Aurora variant="light" />
           <div ref={glowRef} className="hero-cursor-glow" aria-hidden="true" style={{ left: "70%", top: "40%" }} />
           {/* Decorative orange squares */}
@@ -202,13 +210,11 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 <i></i> ROBOTICS &middot; ARTIFICIAL INTELLIGENCE &middot; CLOUD
               </p>
               <h1 id="hero-title">
-                <SplitText text="BUILDING" delay={0.15} />
-                <br />
-                <span className="headline-blue italic">
+                <SplitText text="BUILDING" className="hero-line" delay={0.15} />
+                <span className="headline-blue italic hero-line">
                   <SplitText text="A SMARTER" className="gradient-text" delay={0.45} />
                 </span>
-                <br />
-                <SplitText text="TOMORROW" delay={0.75} />
+                <SplitText text="TOMORROW" className="hero-line" delay={0.75} />
               </h1>
               <motion.p
                 className="hero-copy"
@@ -225,7 +231,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 transition={{ delay: 1.05, type: "spring", stiffness: 110, damping: 18 }}
               >
                 <Magnet>
-                  <a className="button button-primary" href="#join">Join the Club &#8594;</a>
+                  <a className="button button-primary" href="/join">Join the Club &#8594;</a>
                 </Magnet>
                 <Magnet>
                   <a className="button button-outline" href="#departments">Explore More</a>
@@ -241,17 +247,20 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
 
             <div className="atom-hero-right">
               <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 24 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                style={{ width: "100%", y: robotY, opacity: robotOpacity }}
+              >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 24, clipPath: "inset(10% 10% 10% 10% round 20px)" }}
+                animate={{ opacity: 1, scale: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 20px)" }}
                 transition={{ delay: 0.5, type: "spring", stiffness: 80, damping: 16 }}
                 style={{ width: "100%" }}
               >
               <motion.div
-                animate={{ y: [0, -12, 0] }}
+                animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
               <TiltedCard maxTilt={5}>
-              <div className="hero-robot-wrap">
+              <div className="hero-robot-wrap hero-robot-frame">
                 <Image
                   alt="ATOM Robotics Club Robot"
                   src="/assets/robot-hero.png"
@@ -260,10 +269,11 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                   quality={95}
                   priority
                   className="hero-robot-img"
-                  style={{ width: "100%", height: "auto", objectFit: "cover" }}
+                  style={{ width: "100%", height: "auto", objectFit: "cover", aspectRatio: "3 / 4", objectPosition: "center 30%" }}
                 />
               </div>
               </TiltedCard>
+              </motion.div>
               </motion.div>
               </motion.div>
               <motion.a
@@ -735,6 +745,33 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           </div>
         </section>
 
+        {/* ============================== PROJECTS SHOWCASE ============================== */}
+        <section className="content-section" id="projects">
+          <Reveal>
+            <p className="section-label">{"// PROJECTS"}</p>
+            <h2><BlurText>built by the pillars.</BlurText></h2>
+            <p className="body-copy intro-copy">
+              Flagship builds from each of our three domains — the systems our members design, prototype and deploy.
+            </p>
+          </Reveal>
+          <div className="projects-grid">
+            {PILLARS_DATA.flatMap((pillar) =>
+              pillar.projects.map((proj) => ({ ...proj, pillarId: pillar.id, pillarTitle: pillar.title }))
+            ).map((proj, i) => (
+              <Reveal key={proj.title} delay={(i % 3) * 0.08}>
+                <TiltedCard maxTilt={5}>
+                  <article className="project-card">
+                    <p className="group-title">{proj.pillarId.toUpperCase()}</p>
+                    <h3>{proj.title}</h3>
+                    <p>{proj.desc}</p>
+                    <span className="project-card-tag">{proj.pillarTitle}</span>
+                  </article>
+                </TiltedCard>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* ============================== TEAM SECTION ============================== */}
         <section className="content-section team" id="team">
           <Reveal>
@@ -776,8 +813,32 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
             </div>
             <a href="#join">Get Notified <span>→</span></a>
           </div>
+          {events.length > 0 && (
+            <Reveal>
+              <SpotlightCard className="featured-event">
+                <div>
+                  <span className="event-card-cat">Featured · {events[0].category}</span>
+                  <h3>{events[0].title}</h3>
+                  <p>{events[0].description}</p>
+                  <div className="featured-event-meta">
+                    <span>{events[0].location}</span>
+                    <span>{events[0].time}</span>
+                    <span>{events[0].month} {events[0].day}</span>
+                  </div>
+                  <Link href={`/events/${events[0].slug}`} className="event-card-cta" style={{ marginTop: 18 }}>
+                    View event &amp; register
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                  </Link>
+                </div>
+                <div className="event-card-date" aria-hidden="true">
+                  <small>{events[0].month}</small>
+                  <strong>{events[0].day}</strong>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          )}
           <div className="event-cards-grid">
-            {events.map((event, i) => (
+            {events.slice(1).map((event, i) => (
               <Reveal key={event.slug} delay={(i % 3) * 0.08}>
                 <SpotlightCard className="event-card">
                   <div className="event-card-top">
@@ -836,7 +897,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           <p>Membership is open to every passionate builder.<br />Join, show up, and start designing real machines.</p>
           <div className="join-actions">
             <Magnet>
-              <a className="button button-primary" href="#join">Become a Member</a>
+              <a className="button button-primary" href="/join">Become a Member</a>
             </Magnet>
             <Magnet>
               <a className="button button-outline" href="#events">Explore Upcoming Events</a>

@@ -14,6 +14,7 @@ import SpotlightCard from "@/components/motion/SpotlightCard";
 import TiltedCard from "@/components/motion/TiltedCard";
 import ClickSpark from "@/components/motion/ClickSpark";
 import { SplitText, BlurText, ShinyText } from "@/components/motion/TextFX";
+import TaglineReveal from "@/components/motion/TaglineReveal";
 
 interface HomeClientProps {
   members: Member[];
@@ -210,11 +211,9 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 <i></i> ROBOTICS &middot; ARTIFICIAL INTELLIGENCE &middot; CLOUD
               </p>
               <h1 id="hero-title">
-                <SplitText text="BUILDING" className="hero-line" delay={0.15} />
-                <span className="headline-blue italic hero-line">
-                  <SplitText text="A SMARTER" className="gradient-text" delay={0.45} />
-                </span>
-                <SplitText text="TOMORROW" className="hero-line" delay={0.75} />
+                <span className="hero-line">BUILDING</span>
+                <span className="headline-blue italic hero-line">A SMARTER</span>
+                <span className="hero-line">TOMORROW</span>
               </h1>
               <motion.p
                 className="hero-copy"
@@ -222,7 +221,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.9, type: "spring", stiffness: 90, damping: 18 }}
               >
-                A community of innovators, builders and dreamers designing real-world solutions through robotics, AI and automation.
+                Design, build, and deploy autonomous systems, IoT hardware, and cloud infrastructure at VIT Chennai. No experience needed.
               </motion.p>
               <motion.div
                 className="hero-actions"
@@ -241,7 +240,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
                 <div className="stat stat-blue"><strong><CountUp to={200} suffix="+" /></strong><span>Members</span></div>
                 <div className="stat stat-red"><strong><CountUp to={15} suffix="+" /></strong><span>Projects</span></div>
                 <div className="stat stat-yellow"><strong><CountUp to={10} suffix="+" /></strong><span>Events</span></div>
-                <div className="stat stat-green"><strong>&infin;</strong><span>Possibilities</span></div>
+                <div className="stat stat-green"><strong>3</strong><span>Domains</span></div>
               </div>
             </div>
 
@@ -353,6 +352,15 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
             </div>
             </Reveal>
           </div>
+        </section>
+
+        {/* ============================== TAGLINE REVEAL ============================== */}
+        <section className="tagline-section" aria-label="What you'll build">
+          <TaglineReveal lines={[
+            "From a blank breadboard",
+            "to an autonomous rover,",
+            "in one semester.",
+          ]} />
         </section>
 
         {/* =========================================================================
@@ -745,6 +753,27 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           </div>
         </section>
 
+        {/* ============================== HOW IT WORKS ============================== */}
+        <section className="how-section" aria-label="How it works">
+          <div className="how-steps">
+            <div className="how-step">
+              <p className="how-step-num">Apply</p>
+              <h3>Submit your application</h3>
+              <p>Fill out the form, pick your domain, and tell us what you want to build.</p>
+            </div>
+            <div className="how-step">
+              <p className="how-step-num">Get placed</p>
+              <h3>Find your team</h3>
+              <p>Get assigned to a pillar and meet your project leads.</p>
+            </div>
+            <div className="how-step">
+              <p className="how-step-num">Build &amp; ship</p>
+              <h3>Design, prototype, and launch</h3>
+              <p>Work with your team to ship real autonomous systems.</p>
+            </div>
+          </div>
+        </section>
+
         {/* ============================== PROJECTS SHOWCASE ============================== */}
         <section className="content-section" id="projects">
           <Reveal>
@@ -870,7 +899,7 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
             <p className="section-label section-label-green">{"// LOOKING BACK"}</p>
             <h2>Innovating together, one bot at a time.</h2>
             <p className="body-copy">
-              Our flagship club showcases have brought together 500+ builders, custom PCB fabricators, mechanical fabrications, and autonomous rover teams solving challenging engineering problems.
+              Our flagship club showcases have brought together 500+ builders, custom PCB fabricators, mechanical fabrications, and autonomous rover teams solving real-world engineering problems.
             </p>
             <div className="look-stats">
               <span><strong><CountUp to={500} suffix="+" /></strong><small>Students Trained</small></span>
@@ -881,7 +910,13 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           <Reveal delay={0.15}>
           <TiltedCard maxTilt={4}>
           <div className="photo-placeholder">
-            <span className="photo-emoji" aria-hidden="true">🤖</span>
+            <span className="photo-mark" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: "#aaa" }}>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+            </span>
             <p className="photo-caption">ATOM Robotics Expo &amp; Showcase</p>
           </div>
           </TiltedCard>
@@ -919,19 +954,46 @@ export default function HomeClient({ members, blogs, events }: HomeClientProps) 
           </div>
         </section>
 
+        {/* ============================== FAQ SECTION ============================== */}
+        <section className="faq-section" aria-label="Frequently asked questions">
+          <div className="faq-list">
+            <div className="faq-item">
+              <p className="faq-question">Do I need prior experience with robotics or programming?</p>
+              <p className="faq-answer">No experience needed. We welcome beginners and pair you with seniors who guide you from the basics.</p>
+            </div>
+            <div className="faq-item">
+              <p className="faq-question">What time commitment is expected each week?</p>
+              <p className="faq-answer">That's up to you — join weekly workshops, join a project team with a few hours a week, or just show up for events.</p>
+            </div>
+            <div className="faq-item">
+              <p className="faq-question">What do members actually build?</p>
+              <p className="faq-answer">Past projects include autonomous mobile rovers, 6-axis robotic arms, IoT environmental sensors, and WebSocket fleet telemetry hubs.</p>
+            </div>
+            <div className="faq-item">
+              <p className="faq-question">Can I switch domains after joining?</p>
+              <p className="faq-answer">Yes — many members start in one pillar and move to another as their interests evolve.</p>
+            </div>
+            <div className="faq-item">
+              <p className="faq-question">Are there any fees or costs to join?</p>
+              <p className="faq-answer">No fees. We provide the core tools and hardware; you bring your curiosity.</p>
+            </div>
+            <div className="faq-item">
+              <p className="faq-question">How do I sign up?</p>
+              <p className="faq-answer">Visit our Join page, fill out the form, pick your top domain, and we'll reach out with next steps.</p>
+            </div>
+          </div>
+        </section>
+
         {/* ============================== JOIN SECTION ============================== */}
         <section className="join-section" id="join">
           <Aurora variant="light" />
           <div className="join-dots"><i></i><i></i><i></i><i></i></div>
           <Reveal>
           <h2><BlurText>ready to build with us?</BlurText></h2>
-          <p>Membership is open to every passionate builder.<br />Join, show up, and start designing real machines.</p>
+          <p>Open to every VIT Chennai student. Fill the form, pick a domain, start building.</p>
           <div className="join-actions">
             <Magnet>
-              <a className="button button-primary" href="/join">Become a Member</a>
-            </Magnet>
-            <Magnet>
-              <a className="button button-outline" href="#events">Explore Upcoming Events</a>
+              <a className="button button-primary" href="/join">Start building →</a>
             </Magnet>
           </div>
           </Reveal>

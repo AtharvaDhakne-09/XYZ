@@ -1458,5 +1458,40 @@ h1 {
 .join-closed { text-align:center; padding:28px 12px; color:#555; }
 @media (max-width:800px){ .join-form-section{ width:100%; padding:56px 20px 72px; } .join-form-card{ padding:24px; } }
 
+/* ==========================================================================
+   TAGLINE REVEAL — mandatory landing-page-design B11 section
+   ========================================================================== */
+.tagline-section { background:var(--surface); border-top:2px solid var(--border); border-bottom:2px solid var(--border); padding:96px 32px; }
+.tagline-reveal { max-width:680px; margin:0 auto; }
+.tagline-line { margin-bottom:4px; }
+.tagline-line:last-child { margin-bottom:0; }
+.tagline-word { display:inline-block; opacity:.3; transition:opacity .5s cubic-bezier(0.23,1,0.32,1); font:900 clamp(32px,4.2vw,56px)/1.08 var(--font-bricolage),sans-serif; letter-spacing:-1.5px; color:#111; }
+.tagline-word--active { opacity:1; }
+@media (prefers-reduced-motion:reduce){ .tagline-word{ transition:none; opacity:1; } }
+@media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+@media (max-width:800px){ .tagline-section{ padding:64px 20px; } }
 
+/* ==========================================================================
+   HOW IT WORKS — 3-step onboarding
+   ========================================================================== */
+.how-section { padding:96px 32px; background:#fff; }
+.how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; max-width:960px; margin:0 auto; }
+.how-step { padding:28px; background:var(--surface); border:2px solid var(--border); border-radius:16px; }
+.how-step-num { color:var(--orange); font:800 13px var(--font-space-grotesk),sans-serif; letter-spacing:2px; margin-bottom:12px; display:block; }
+.how-step h3 { font:700 20px/1.2 var(--font-bricolage),sans-serif; color:#111; margin:0 0 10px; }
+.how-step p { color:#666; font-size:15px; line-height:1.55; margin:0; }
+@media (max-width:800px){ .how-section{ padding:64px 20px; } .how-steps{ grid-template-columns:1fr; gap:20px; } }
+
+/* ==========================================================================
+   FAQ — accordion
+   ========================================================================== */
+.faq-section { padding:96px 32px; background:#fff; }
+.faq-list { max-width:720px; margin:44px auto 0; border-top:2px solid var(--border); }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-item summary { cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; font:700 17px/1.3 var(--font-space-grotesk),sans-serif; color:#111; list-style:none; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:''; flex:none; width:10px; height:10px; border-right:2px solid var(--orange); border-bottom:2px solid var(--orange); transform:rotate(45deg); transition:transform .3s cubic-bezier(0.23,1,0.32,1); }
+.faq-item[open] summary::after { transform:rotate(-45deg); }
+.faq-item p { color:#666; font-size:15px; line-height:1.6; margin:0; }
+@media (max-width:800px){ .faq-section{ padding:64px 20px; } }
 
